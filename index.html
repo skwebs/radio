@@ -5,13 +5,14 @@
 
 <meta
   name="viewport"
-  content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
 >
 
 <meta name="theme-color" content="#09090b">
 
-<title>Vividh Bharati — Live Radio</title>
+<title>Vividh Bharati — Live</title>
 
+<!-- HLS.js -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13"></script>
 
 <style>
@@ -45,7 +46,7 @@ body {
       circle at 50% -10%,
       #7c2d12 0,
       #431407 22%,
-      #09090b 55%
+      #09090b 58%
     );
 }
 
@@ -65,7 +66,7 @@ body {
   padding:
     max(20px, env(safe-area-inset-top))
     18px
-    max(28px, env(safe-area-inset-bottom))
+    max(25px, env(safe-area-inset-bottom))
     18px;
 
   display: flex;
@@ -82,7 +83,7 @@ body {
   align-items: center;
   justify-content: space-between;
 
-  margin-bottom: 28px;
+  margin-bottom: 25px;
 }
 
 .brand {
@@ -109,10 +110,10 @@ body {
 
   color: #111;
 
-  font-size: 23px;
+  font-size: 22px;
 
   box-shadow:
-    0 8px 30px rgba(234, 88, 12, .3);
+    0 8px 30px rgba(234, 88, 12, .30);
 }
 
 .brand-title {
@@ -135,9 +136,10 @@ body {
 
   padding: 7px 10px;
 
-  border-radius: 99px;
+  border-radius: 50px;
 
-  background: rgba(239, 68, 68, .1);
+  background:
+    rgba(239, 68, 68, .10);
 
   color: #fca5a5;
 
@@ -168,7 +170,7 @@ body {
 
   overflow: hidden;
 
-  padding: 30px 20px 25px;
+  padding: 30px 20px 24px;
 
   border:
     1px solid rgba(255, 255, 255, .08);
@@ -193,11 +195,11 @@ body {
 
   position: absolute;
 
-  width: 260px;
-  height: 260px;
+  width: 280px;
+  height: 280px;
 
+  top: -190px;
   left: 50%;
-  top: -170px;
 
   transform: translateX(-50%);
 
@@ -214,7 +216,7 @@ body {
 
 
 /* =========================================================
-   ART
+   STATION ART
 ========================================================= */
 
 .station-art {
@@ -223,7 +225,7 @@ body {
   width: 170px;
   height: 170px;
 
-  margin: 0 auto 25px;
+  margin: 0 auto 24px;
 
   border-radius: 50%;
 
@@ -234,11 +236,11 @@ body {
     radial-gradient(
       circle,
       #fff 0 7%,
-      #fed7aa 8% 13%,
-      #f59e0b 14% 27%,
-      #ea580c 28% 43%,
-      #9a3412 44% 62%,
-      #431407 63% 100%
+      #fed7aa 8% 14%,
+      #f59e0b 15% 28%,
+      #ea580c 29% 44%,
+      #9a3412 45% 63%,
+      #431407 64% 100%
     );
 
   box-shadow:
@@ -273,22 +275,26 @@ body {
 }
 
 .station-art.playing {
-  animation: radioPulse 2s ease-in-out infinite;
+  animation:
+    radioPulse 2s ease-in-out infinite;
 }
 
 @keyframes radioPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
   }
 
   50% {
     transform: scale(1.035);
   }
+
 }
 
 
 /* =========================================================
-   TITLE
+   STATION TEXT
 ========================================================= */
 
 .station-name {
@@ -296,7 +302,7 @@ body {
 
   text-align: center;
 
-  font-size: 27px;
+  font-size: 28px;
   font-weight: 850;
 }
 
@@ -316,7 +322,7 @@ body {
 ========================================================= */
 
 .status {
-  min-height: 21px;
+  min-height: 20px;
 
   margin-top: 15px;
 
@@ -341,14 +347,14 @@ body {
 ========================================================= */
 
 .controls {
-  margin-top: 24px;
-
   display: flex;
 
   justify-content: center;
   align-items: center;
 
   gap: 15px;
+
+  margin-top: 24px;
 }
 
 .control {
@@ -361,7 +367,8 @@ body {
   display: grid;
   place-items: center;
 
-  background: rgba(255, 255, 255, .07);
+  background:
+    rgba(255, 255, 255, .07);
 
   color: #fff;
 
@@ -375,7 +382,8 @@ body {
 }
 
 .control:hover {
-  background: rgba(255, 255, 255, .12);
+  background:
+    rgba(255, 255, 255, .12);
 
   transform: translateY(-1px);
 }
@@ -445,7 +453,7 @@ input[type="range"] {
 
 
 /* =========================================================
-   INFORMATION
+   INFO CARDS
 ========================================================= */
 
 .info-grid {
@@ -545,10 +553,6 @@ input[type="range"] {
   font-size: 18px;
 }
 
-.program-content {
-  min-width: 0;
-}
-
 .program-title {
   font-size: 13px;
   font-weight: 700;
@@ -629,20 +633,6 @@ footer a {
 footer a:hover {
   color: #a1a1aa;
 }
-
-
-/* =========================================================
-   DESKTOP
-========================================================= */
-
-@media (min-width: 600px) {
-
-  .app {
-    padding-top: 40px;
-    padding-bottom: 40px;
-  }
-
-}
 </style>
 </head>
 
@@ -650,6 +640,7 @@ footer a:hover {
 <body>
 
 <div class="app">
+
 
   <!-- =====================================================
        HEADER
@@ -717,13 +708,14 @@ footer a:hover {
       id="status"
       class="status"
     >
-      Ready to play
+      Press Play to listen live
     </div>
 
 
-    <!-- PLAYER CONTROLS -->
+    <!-- CONTROLS -->
 
     <div class="controls">
+
 
       <button
         id="muteButton"
@@ -754,6 +746,7 @@ footer a:hover {
         ■
       </button>
 
+
     </div>
 
 
@@ -767,6 +760,7 @@ footer a:hover {
       >
         🔊
       </span>
+
 
       <input
         id="volume"
@@ -786,10 +780,11 @@ footer a:hover {
 
 
   <!-- =====================================================
-       INFO
+       INFORMATION
   ====================================================== -->
 
   <div class="info-grid">
+
 
     <div class="info">
 
@@ -807,14 +802,18 @@ footer a:hover {
     <div class="info">
 
       <span class="info-label">
-        FORMAT
+        STATUS
       </span>
 
-      <span class="info-value">
-        Live Internet Radio
+      <span
+        id="connectionStatus"
+        class="info-value"
+      >
+        Offline
       </span>
 
     </div>
+
 
   </div>
 
@@ -837,7 +836,7 @@ footer a:hover {
         🎵
       </div>
 
-      <div class="program-content">
+      <div>
 
         <div class="program-title">
           Music & Entertainment
@@ -858,14 +857,14 @@ footer a:hover {
         🎙️
       </div>
 
-      <div class="program-content">
+      <div>
 
         <div class="program-title">
           Popular AIR Programmes
         </div>
 
         <div class="program-text">
-          Sangeet Sarita • Jaimala • Hawamahal
+          Music, interviews and entertainment
         </div>
 
       </div>
@@ -882,6 +881,7 @@ footer a:hover {
   ====================================================== -->
 
   <div class="actions">
+
 
     <button
       id="shareButton"
@@ -900,6 +900,7 @@ footer a:hover {
       ℹ️ Official Info
     </button>
 
+
   </div>
 
 
@@ -911,7 +912,7 @@ footer a:hover {
   <footer>
 
     <div>
-      Live audio is provided through the Internet stream.
+      Live audio is delivered through the Internet stream.
     </div>
 
     <div>
@@ -936,7 +937,7 @@ footer a:hover {
 
 
 <!-- =======================================================
-     AUDIO ENGINE
+     AUDIO
 ======================================================== -->
 
 <audio
@@ -952,26 +953,29 @@ footer a:hover {
 
 
 /* =========================================================
-   CONFIGURATION
+   STREAM CONFIGURATION
 ========================================================= */
 
 /*
- * Current publicly listed Vividh Bharati HLS stream.
+ * IMPORTANT
  *
- * Prasar Bharati officially lists Vividh Bharati among
- * its livestreamed AIR channels.
+ * This is the HLS manifest URL captured from the current
+ * official Akashvani player in Chrome DevTools.
+ *
+ * It is NOT the old Bitgravity playlist URL.
  */
 
 const STREAM_URL =
-  "https://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8";
+  "https://d1cvqgmbcpg5yn.cloudfront.net/146ed6ec6dea5a24/146ed6ec6dea5a24.m3u8";
 
 
 const OFFICIAL_URL =
   "https://prasarbharati.gov.in/vividh-bharati/";
 
 
+
 /* =========================================================
-   DOM
+   ELEMENTS
 ========================================================= */
 
 const audio =
@@ -998,11 +1002,15 @@ const status =
 const stationArt =
   document.getElementById("stationArt");
 
+const connectionStatus =
+  document.getElementById("connectionStatus");
+
 const shareButton =
   document.getElementById("shareButton");
 
 const officialButton =
   document.getElementById("officialButton");
+
 
 
 /* =========================================================
@@ -1012,6 +1020,9 @@ const officialButton =
 let hls = null;
 
 let streamReady = false;
+
+let reconnectTimer = null;
+
 
 
 /* =========================================================
@@ -1023,7 +1034,8 @@ function setStatus(
   type = ""
 ) {
 
-  status.textContent = message;
+  status.textContent =
+    message;
 
   status.className =
     "status " + type;
@@ -1031,13 +1043,25 @@ function setStatus(
 }
 
 
+function setConnection(
+  message
+) {
+
+  connectionStatus.textContent =
+    message;
+
+}
+
+
+
 /* =========================================================
-   BUTTON STATE
+   PLAYER STATE
 ========================================================= */
 
 function setPlayingState() {
 
-  playButton.textContent = "❚❚";
+  playButton.textContent =
+    "❚❚";
 
   playButton.setAttribute(
     "aria-label",
@@ -1048,12 +1072,17 @@ function setPlayingState() {
     "playing"
   );
 
+  setConnection(
+    "Live"
+  );
+
 }
 
 
 function setPausedState() {
 
-  playButton.textContent = "▶";
+  playButton.textContent =
+    "▶";
 
   playButton.setAttribute(
     "aria-label",
@@ -1067,14 +1096,44 @@ function setPausedState() {
 }
 
 
+
 /* =========================================================
-   HLS SETUP
+   DESTROY HLS
+========================================================= */
+
+function destroyHls() {
+
+  if (hls) {
+
+    hls.destroy();
+
+    hls = null;
+
+  }
+
+  streamReady = false;
+
+}
+
+
+
+/* =========================================================
+   INITIALIZE STREAM
 ========================================================= */
 
 function initializeStream() {
 
   /*
-   * Safari / iOS supports HLS natively.
+   * Already initialized.
+   */
+
+  if (streamReady) {
+    return;
+  }
+
+
+  /*
+   * Safari / iOS native HLS.
    */
 
   if (
@@ -1083,7 +1142,8 @@ function initializeStream() {
     )
   ) {
 
-    audio.src = STREAM_URL;
+    audio.src =
+      STREAM_URL;
 
     streamReady = true;
 
@@ -1096,7 +1156,8 @@ function initializeStream() {
 
 
   /*
-   * Chrome / Edge / Firefox / Android.
+   * Chrome / Edge / Firefox /
+   * Android browsers.
    */
 
   if (
@@ -1104,13 +1165,26 @@ function initializeStream() {
     Hls.isSupported()
   ) {
 
+    destroyHls();
+
+
     hls = new Hls({
 
       enableWorker: true,
 
       lowLatencyMode: true,
 
-      backBufferLength: 30
+      backBufferLength: 30,
+
+      maxBufferLength: 30,
+
+      maxMaxBufferLength: 60,
+
+      manifestLoadingMaxRetry: 3,
+
+      levelLoadingMaxRetry: 3,
+
+      fragLoadingMaxRetry: 3
 
     });
 
@@ -1152,42 +1226,81 @@ function initializeStream() {
         );
 
 
+        if (!data.fatal) {
+          return;
+        }
+
+
+        streamReady = false;
+
+
         if (
-          data.fatal
+          data.type ===
+          Hls.ErrorTypes.NETWORK_ERROR
         ) {
 
-          streamReady = false;
-
           setStatus(
-            "Unable to load live stream",
+            "Network error — reconnecting…",
             "error"
           );
 
 
           /*
-           * Try to recover from common
-           * network errors.
+           * Let hls.js retry first.
            */
 
-          if (
-            data.type ===
-            Hls.ErrorTypes.NETWORK_ERROR
-          ) {
+          try {
 
-            setTimeout(
-              function () {
+            hls.startLoad();
 
-                if (hls) {
-                  hls.startLoad();
-                }
+          } catch (error) {
 
-              },
-              3000
+            console.error(
+              error
             );
 
           }
 
+
+          return;
         }
+
+
+        if (
+          data.type ===
+          Hls.ErrorTypes.MEDIA_ERROR
+        ) {
+
+          setStatus(
+            "Recovering audio…"
+          );
+
+
+          try {
+
+            hls.recoverMediaError();
+
+          } catch (error) {
+
+            console.error(
+              error
+            );
+
+          }
+
+
+          return;
+        }
+
+
+        setStatus(
+          "Unable to load live stream",
+          "error"
+        );
+
+        setConnection(
+          "Unavailable"
+        );
 
       }
     );
@@ -1198,11 +1311,16 @@ function initializeStream() {
 
 
   setStatus(
-    "HLS is not supported by this browser",
+    "HLS is not supported",
     "error"
   );
 
+  setConnection(
+    "Unsupported"
+  );
+
 }
+
 
 
 /* =========================================================
@@ -1213,14 +1331,50 @@ async function playRadio() {
 
   try {
 
+    initializeStream();
+
+
     setStatus(
       "Connecting to Vividh Bharati…"
     );
 
 
-    if (!streamReady) {
+    /*
+     * HLS needs a moment to attach the media.
+     */
 
-      initializeStream();
+    if (
+      audio.readyState === 0
+    ) {
+
+      await new Promise(
+        function (resolve) {
+
+          const timeout =
+            setTimeout(
+              resolve,
+              1500
+            );
+
+
+          audio.addEventListener(
+            "loadedmetadata",
+            function () {
+
+              clearTimeout(
+                timeout
+              );
+
+              resolve();
+
+            },
+            {
+              once: true
+            }
+          );
+
+        }
+      );
 
     }
 
@@ -1249,14 +1403,20 @@ async function playRadio() {
     setPausedState();
 
 
+    setConnection(
+      "Playback error"
+    );
+
+
     setStatus(
-      "Tap Play again to start the radio",
+      "Playback failed — tap Play again",
       "error"
     );
 
   }
 
 }
+
 
 
 /* =========================================================
@@ -1276,6 +1436,7 @@ function pauseRadio() {
 }
 
 
+
 /* =========================================================
    STOP
 ========================================================= */
@@ -1285,18 +1446,7 @@ function stopRadio() {
   audio.pause();
 
 
-  /*
-   * Live streams do not really have a meaningful
-   * "start position".
-   *
-   * We therefore reload the stream when stopped.
-   */
-
-  if (hls) {
-
-    hls.stopLoad();
-
-  }
+  destroyHls();
 
 
   audio.removeAttribute(
@@ -1306,10 +1456,12 @@ function stopRadio() {
   audio.load();
 
 
-  streamReady = false;
-
-
   setPausedState();
+
+
+  setConnection(
+    "Offline"
+  );
 
 
   setStatus(
@@ -1317,6 +1469,7 @@ function stopRadio() {
   );
 
 }
+
 
 
 /* =========================================================
@@ -1327,7 +1480,9 @@ playButton.addEventListener(
   "click",
   function () {
 
-    if (audio.paused) {
+    if (
+      audio.paused
+    ) {
 
       playRadio();
 
@@ -1341,6 +1496,7 @@ playButton.addEventListener(
 );
 
 
+
 /* =========================================================
    STOP BUTTON
 ========================================================= */
@@ -1349,6 +1505,7 @@ stopButton.addEventListener(
   "click",
   stopRadio
 );
+
 
 
 /* =========================================================
@@ -1387,6 +1544,7 @@ muteButton.addEventListener(
 );
 
 
+
 /* =========================================================
    VOLUME
 ========================================================= */
@@ -1396,16 +1554,21 @@ volume.addEventListener(
   function () {
 
     const value =
-      Number(volume.value);
+      Number(
+        volume.value
+      );
 
 
     audio.volume =
       value;
 
 
-    if (value === 0) {
+    if (
+      value === 0
+    ) {
 
-      audio.muted = true;
+      audio.muted =
+        true;
 
       muteButton.textContent =
         "🔇";
@@ -1415,7 +1578,8 @@ volume.addEventListener(
 
     } else {
 
-      audio.muted = false;
+      audio.muted =
+        false;
 
       muteButton.textContent =
         "🔊";
@@ -1429,6 +1593,7 @@ volume.addEventListener(
 );
 
 
+
 /* =========================================================
    AUDIO EVENTS
 ========================================================= */
@@ -1439,6 +1604,20 @@ audio.addEventListener(
 
     setStatus(
       "Loading live stream…"
+    );
+
+  }
+);
+
+
+audio.addEventListener(
+  "loadedmetadata",
+  function () {
+
+    streamReady = true;
+
+    setConnection(
+      "Ready"
     );
 
   }
@@ -1477,10 +1656,6 @@ audio.addEventListener(
   "pause",
   function () {
 
-    /*
-     * Do not overwrite "Stopped".
-     */
-
     if (
       audio.currentSrc
     ) {
@@ -1498,7 +1673,7 @@ audio.addEventListener(
   function () {
 
     setStatus(
-      "Network stalled — reconnecting…"
+      "Network stalled…"
     );
 
   }
@@ -1509,7 +1684,18 @@ audio.addEventListener(
   "error",
   function () {
 
+    console.error(
+      "Audio element error:",
+      audio.error
+    );
+
+
     setPausedState();
+
+
+    setConnection(
+      "Unavailable"
+    );
 
 
     setStatus(
@@ -1521,6 +1707,7 @@ audio.addEventListener(
 );
 
 
+
 /* =========================================================
    SHARE
 ========================================================= */
@@ -1529,13 +1716,13 @@ shareButton.addEventListener(
   "click",
   async function () {
 
-    const shareData = {
+    const data = {
 
       title:
-        "Vividh Bharati — Live Radio",
+        "Vividh Bharati — Live",
 
       text:
-        "Listen to Vividh Bharati live online.",
+        "Listen to Vividh Bharati live.",
 
       url:
         window.location.href
@@ -1550,10 +1737,12 @@ shareButton.addEventListener(
       ) {
 
         await navigator.share(
-          shareData
+          data
         );
 
-      } else if (
+      }
+
+      else if (
         navigator.clipboard
       ) {
 
@@ -1565,7 +1754,9 @@ shareButton.addEventListener(
           "Website link copied."
         );
 
-      } else {
+      }
+
+      else {
 
         alert(
           window.location.href
@@ -1578,11 +1769,11 @@ shareButton.addEventListener(
     catch (error) {
 
       /*
-       * User cancelled share dialog.
+       * Share dialog cancelled.
        */
 
       console.log(
-        "Share cancelled."
+        "Share cancelled"
       );
 
     }
@@ -1591,8 +1782,9 @@ shareButton.addEventListener(
 );
 
 
+
 /* =========================================================
-   OFFICIAL INFORMATION
+   OFFICIAL WEBSITE
 ========================================================= */
 
 officialButton.addEventListener(
@@ -1609,19 +1801,17 @@ officialButton.addEventListener(
 );
 
 
+
 /* =========================================================
-   INITIALIZATION
+   INITIAL STATE
 ========================================================= */
 
-audio.volume = 0.9;
+audio.volume =
+  0.9;
 
-
-/*
- * We intentionally do NOT autoplay.
- *
- * Mobile browsers generally block
- * unsolicited audio playback.
- */
+setConnection(
+  "Offline"
+);
 
 setStatus(
   "Press Play to listen live"
